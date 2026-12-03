@@ -1,13 +1,21 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Amalgix-io/Amalgix",
-  "version": "1.1.0",
+  "title": "Amalgix - Financial Filing & Contract Intelligence",
+  "version": "1.1.1",
   "description": "Cross-model evidence pipeline for financial filings & contracts. x402 pay-per-call.",
   "websiteUrl": "https://amalgix.io",
+  "icons": [
+    {
+      "src": "https://amalgix.io/assets/logo-x402-tight.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/Amalgix-io/Amalgix",
     "source": "github",
-    "id": "Amalgix-io/Amalgix"
+    "id": "1242475605"
   },
   "remotes": [
     {

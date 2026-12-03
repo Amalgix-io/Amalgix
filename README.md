@@ -6,13 +6,13 @@
 
 <p align="center">
   <strong>Cross-Model Evidence Pipeline for Financial Filings & Contracts</strong><br>
-  <em>MCP + REST · x402 Pay-Per-Call · Up to 3.8x cheaper than calling frontier models directly</em>
+  <em>MCP + REST · x402 Pay-Per-Call · Source-Grounded Evidence</em>
 </p>
 
 <p align="center">
   <a href="https://amalgix.io">Website</a> |
   <a href="https://amalgix.io/openapi.json">OpenAPI Spec</a> |
-  <a href="https://smithery.ai/servers/amalgix/document-intelligence">Smithery</a> |
+  <a href="https://glama.ai/mcp/connectors/io.github.Amalgix-io/Amalgix">Glama</a> |
   <a href="https://www.x402scan.com/server/41885358-75a2-4c56-835e-83180b18d53a">x402scan</a> |
   <a href="https://x.com/AmalgixHQ">X (Twitter)</a>
 </p>
@@ -29,23 +29,13 @@
 
 ## Why Amalgix?
 
-AI agents that need evidence-backed facts from financial filings and contracts face a problem: calling frontier models like Opus 4.8 or GPT-5.5 is expensive, and a single call doesn't produce verified evidence — you need at least two passes (extract + verify) to get source-grounded output.
+AI agents analyzing financial filings and contracts need findings they can trace to source evidence, with structured results and confidence scores for downstream review.
 
 **Amalgix solves this with a cross-model evidence pipeline:**
 
 1. **Model A extracts** — A specialized extraction model pulls structured findings from your document. Each claim is tied to a verbatim quote, confidence score, and source reference.
 2. **Model B verifies** — A different model cross-checks every finding against the original source. Contradictions are flagged; unsupported claims are marked for review — not presented as facts.
-3. **You pay less** — Because each stage uses the optimal model for the job (not the most expensive one), the total pipeline cost is significantly lower than running frontier models yourself.
-
-### Cost Comparison (1MB Document)
-
-| Provider | Pipeline Cost | vs Amalgix |
-|:---------|:-------------|:-----------|
-| **Amalgix** | **$0.82** | — |
-| Opus 4.8 (2-pass) | $2.88 | 3.5x more |
-| GPT-5.5 (2-pass) | $3.12 | 3.8x more |
-
-> Competitor costs represent what it takes to replicate Amalgix's extract → verify output using those models directly (2-pass, ~15% + ~10% output ratio).
+3. **Preview the cost** — Use the free `estimate_cost` tool before paid execution. Pricing depends on document size and request complexity; the x402 challenge specifies the amount to authorize.
 
 ## What is Amalgix?
 
@@ -152,16 +142,16 @@ Analysis modes:
 
 ## Pricing
 
-Dynamic pricing based on document size. Amalgix's cross-model pipeline delivers equivalent evidence quality at a fraction of single-model cost:
+Dynamic pricing depends on document size and request complexity, from a $0.03 floor to a $79 safety ceiling.
 
-| File Size | Amalgix | Opus 4.8 (2-pass) | GPT-5.5 (2-pass) | Savings |
-|:----------|:--------|:-------------------|:-------------------|:--------|
-| 256KB | $0.30 | $0.76 | $0.82 | 59-62% |
-| 1MB | $0.82 | $2.88 | $3.12 | 72-74% |
-| 5MB | $7.36 | $12.12 | $13.14 | 39-44% |
-| 20MB | $29.42 | $46.52 | $50.50 | 37-42% |
+| Plain-Text Size | Illustrative USDC Estimate |
+|:----------------|:--------------------------|
+| 256KB | $0.30 |
+| 1MB | $0.87 |
+| 5MB | $7.02 |
+| 20MB | $28.05 |
 
-Use the free `estimate_cost` tool for a request-specific quote.
+These are `analyze_document` examples using decimal sizes (1MB = 1,000,000 characters). File format and query complexity may change the quote. Use the free `estimate_cost` tool to preview your request; the x402 challenge specifies the amount to authorize.
 
 ## Payment
 
@@ -186,10 +176,12 @@ Amalgix uses the [x402 protocol](https://www.x402.org/) for pay-per-call settlem
 - **Website**: [amalgix.io](https://amalgix.io)
 - **API Docs**: [amalgix.io/#docs](https://amalgix.io/#docs)
 - **OpenAPI**: [amalgix.io/openapi.json](https://amalgix.io/openapi.json)
-- **MCP Registry**: [Smithery](https://smithery.ai/servers/amalgix/document-intelligence)
+- **MCP Directory**: [Glama](https://glama.ai/mcp/connectors/io.github.Amalgix-io/Amalgix)
 - **x402 Listing**: [x402scan](https://www.x402scan.com/server/41885358-75a2-4c56-835e-83180b18d53a)
 - **Official X**: [@AmalgixHQ](https://x.com/AmalgixHQ)
 - **Contact**: contact@amalgix.io
+
+Connect directly to `https://amalgix.io/mcp`. Smithery retired its proxy, account/API, CLI, and SDK services on October 31, 2026; its public directory remains. Amalgix's direct MCP endpoint does not depend on those retired services. See [Smithery's announcement](https://www.smithery.ai/future).
 
 ## License
 
